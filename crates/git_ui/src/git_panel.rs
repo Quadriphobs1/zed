@@ -8487,7 +8487,10 @@ impl GitPanel {
         }
         self.active_tab = tab;
         self.context_menu = None;
-        self.commit_editor_expanded = false;
+        self.commit_editor_layout = CommitEditorLayout::Embedded;
+        self.commit_editor.update(cx, |editor, _cx| {
+            editor.set_mode(self.commit_editor_layout.editor_mode())
+        });
         match tab {
             GitPanelTab::History => {
                 self.cancel_pending_branch_changes();
